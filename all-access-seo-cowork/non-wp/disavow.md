@@ -1,37 +1,47 @@
 # Backlink disavow (N2) — likely the real ranking blocker
 
-The profile looks toxic: Domain Trust 15, 988 links / 318 domains, only 1 homepage link, a spam
-anchor pattern ("Start Own SEO business", "explore advanced guides and tips", "discover expert
-strategies here"), a foreign geo skew (Germany 138, Finland 19, NL 17), and spam TLDs
-(.monster .sbs .top .xyz). Combined with the total ranking collapse and March-2024 timing, this is
-a strong candidate for what's holding the site down. Disavow is done in **Google Search Console**,
-not WordPress.
+The profile is toxic: Domain Trust 15, 988 links / 318 referring domains, only 1 homepage link.
+The candidate list has already been generated from SE Ranking data — files are in
+**`non-wp/disavow/`**. Disavow is uploaded in **Google Search Console**, not WordPress.
 
-## Cowork can build the candidate list from SE Ranking
-1. Pull all referring domains: `DATA_getBacklinksRefDomains` (target `allaccessgaragedoors.com`,
-   mode `domain`, limit high, order by `domain_inlink_rank`) — and full links via
-   `DATA_getAllBacklinks` / `DATA_getBacklinksRaw`.
-2. Flag as toxic-candidate any domain that matches several of:
-   - generic/irrelevant anchor ("explore…", "discover…", "read more…", "Start Own SEO business")
-   - spam TLD (.monster .sbs .top .xyz .info .dev-farm patterns)
-   - country irrelevant to a San Diego garage business (DE, FI, NL, FR, etc.) with no real content
-   - very low domain InLink Rank / obvious PBN footprint
-   - sitewide/footer links across unrelated sites
-3. **Keep** genuinely relevant links (local directories, real trade sites, US business listings).
-4. Output a `disavow.txt` in Google's format:
-   ```
-   # Disavowed <date> — spam/irrelevant profile
-   domain:example-spam.monster
-   domain:another-pbn.top
-   ```
-   Disavow at the **domain:** level for these (not individual URLs).
+## What was found
+318 referring domains classified. The overwhelming majority are one link-scheme / PBN injection —
+`*directory.com` / `*seo*` / `*rank*` names, abuse TLDs (.sbs .top .xyz .monster .cfd .icu),
+URL-shorteners, throwaway `pages.dev` / `vercel.app` subdomains, and hundreds of off-topic foreign
+sites all using the **same generic anchors** ("read more about this topic", "explore further
+insights here", "discover expert strategies here", "Start Own SEO business"). That shared anchor
+footprint is the proof they're coordinated, not organic.
 
-## Then (owner, in GSC)
-- Verify the property in Search Console if not already.
-- Search Console → Disavow links tool → upload `disavow.txt`.
-- Pair with GBP + on-page fixes; disavow alone is slow — expect weeks, and only after Google
-  recrawls.
+| Bucket | Count | Meaning |
+|---|---|---|
+| **DISAVOW** (high-confidence) | **270** | Scheme domain names, PBN anchor footprint, abuse TLDs, shorteners, free-host spam |
+| **REVIEW** (glance first) | 19 | Dofollow from off-topic sites but with generic/branded anchors ("here", "allaccessgaragedoors") |
+| **KEEP** (legit / niche / own) | 29 | Angi, Yellow Pages, ThreeBestRated, Pinterest, garage-door directories, the site's own blogspot, etc. |
+
+## Files
+- **`disavow/disavow.txt`** — ready to upload. 270 `domain:` entries (Bucket A). Safe to submit as-is.
+- **`disavow/disavow-review.csv`** — the 19 Bucket B candidates with anchor + date + example URL.
+  Glance at each; append the ones you agree are spam to `disavow.txt` (most of the generic-anchor
+  "here" links from 2026 off-topic sites are the same network — likely disavow; the few **branded**
+  anchors like `wayranks.com`, `webscountry.com`, `fduty.com`, `articlement.com` may be genuine
+  citations — keep those unless you recognize them as spam).
+- **`disavow/backlink-classification.csv`** — every domain with bucket, reason, dofollow, first-seen,
+  authority, and anchor. Full transparency / audit trail.
+
+## Upload (owner, in GSC)
+1. Verify the property in Google Search Console if not already.
+2. Go to the **Disavow links tool** (`https://search.google.com/search-console/disavow-links`).
+3. Select the property, upload `disavow/disavow.txt`.
+4. Disavow is slow — it applies as Google recrawls the linking pages (weeks). Pair it with the
+   on-page + GBP fixes; don't expect an overnight change.
 
 ## Guardrail
-Disavowing good links hurts. Have the owner (or an SEO) review the candidate list before upload.
-Cowork proposes; a human approves.
+Disavowing good links hurts. The KEEP list (29) was excluded on purpose — confirm none of your
+real citations were missed. Review the 19 Bucket B rows before adding them. When in doubt on a
+specific domain, leave it out.
+
+## Regenerating (if the profile grows)
+A Cowork/analyst session can refresh this: pull `DATA_getAllBacklinks`
+(target `allaccessgaragedoors.com`, mode `domain`, per_domain 1, order_by `domain_inlink_rank`),
+then re-run the same classification (name-pattern + anchor-footprint + TLD rules) to rebuild the
+three files.
