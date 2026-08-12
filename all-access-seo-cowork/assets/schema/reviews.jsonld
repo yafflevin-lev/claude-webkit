@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://allaccessgaragedoors.com/#organization",
+  "name": "All Access Garage Doors",
+  "url": "https://allaccessgaragedoors.com/reviews/",
+  "image": "https://allaccessgaragedoors.com/wp-content/uploads/2025/05/rsw_1160h_733-1024x647.webp",
+  "logo": "https://allaccessgaragedoors.com/wp-content/uploads/2025/05/rsw_243.png",
+  "telephone": "+18335371818",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "6260 Marindustry Drive, Unit B1",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92121",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 32.880509,
+    "longitude": -117.179459
+  },
+  "sameAs": [
+    "https://www.facebook.com/AllAccessGaragedoorsSanDiego/",
+    "https://www.instagram.com/allaccessgaragedoors/",
+    "https://www.linkedin.com/in/all-access-garage-doors-6b095144/",
+    "https://www.youtube.com/@AAGarageDoors",
+    "https://x.com/allgaragedoor",
+    "https://www.yelp.com/biz/all-access-garage-doors-san-diego-2"
+  ]
+}

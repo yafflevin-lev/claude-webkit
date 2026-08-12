@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://allaccessgaragedoors.com/san-diego/#branch",
+  "name": "All Access Garage Doors - San Diego",
+  "url": "https://allaccessgaragedoors.com/san-diego/",
+  "branchOf": { "@id": "https://allaccessgaragedoors.com/#organization" },
+  "image": "https://allaccessgaragedoors.com/wp-content/uploads/2025/05/rsw_1160h_733-1024x647.webp",
+  "telephone": "+18335371818",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "6260 Marindustry Drive, Unit B1",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92121",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 32.880509,
+    "longitude": -117.179459
+  },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "San Diego County, California"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "09:00",
+    "closes": "17:00"
+  }]
+}

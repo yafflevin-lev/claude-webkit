@@ -1,0 +1,35 @@
+{
+  "_comment_not_valid_json": "USE ONLY IF AUSTIN IS REWRITTEN FOR REAL (D3). If Austin is noindexed, do NOT add schema. Delete this _comment line before pasting. areaServed reflects the REAL market: Travis County, TX — not LA. Only include an Austin street address if there is a genuine Austin premises; otherwise the branch uses the San Diego HQ address below, which is honest for a service-area branch.",
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://allaccessgaragedoors.com/austin-tx/#branch",
+  "name": "All Access Garage Doors - Austin",
+  "url": "https://allaccessgaragedoors.com/austin-tx/",
+  "branchOf": { "@id": "https://allaccessgaragedoors.com/#organization" },
+  "image": "https://allaccessgaragedoors.com/wp-content/uploads/2025/05/rsw_1160h_733-1024x647.webp",
+  "telephone": "+18335371818",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "6260 Marindustry Drive, Unit B1",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "postalCode": "92121",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 32.880509,
+    "longitude": -117.179459
+  },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Travis County, Texas"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "09:00",
+    "closes": "17:00"
+  }]
+}

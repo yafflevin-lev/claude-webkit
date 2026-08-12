@@ -1,0 +1,6 @@
+source_url,target_url,type,notes
+/san-diego/gate-repair-services/,/san-diego/gate-repair/,301,"D4: keep /gate-repair/ (shorter slug). If /gate-repair-services/ has the backlinks/rankings instead, REVERSE this row. Trash loser after redirect is live."
+/san-diego/garage-door-inspection-2/,/san-diego/garage-door-inspection/,301,"Stale duplicate; already canonicalizes. Add 301 and drop from sitemap (T13)."
+/garage-door-san-francisco/,/bay-area/,301,"Legacy URL still earning citations; point to Bay Area hub."
+/danville-garage-door-repair/,/bay-area/,301,"Legacy Danville URL (confirm exact slug via Redirection 404 log). Point to Bay Area hub."
+/garage-door-repair-hayward-ca/,/bay-area/garage-door-repair/,301,"Off-pattern URL; align to /city/service/ convention. If /bay-area/garage-door-repair/ does not exist, target /bay-area/."

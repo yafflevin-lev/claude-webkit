@@ -1,0 +1,27 @@
+<!--
+  Site-wide NAP footer block for allaccessgaragedoors.com
+  Paste into: Appearance → Widgets (Footer area) as a Custom HTML / Text widget,
+  OR the Text/HTML element of the Elementor footer template (content only — NOT footer.php).
+
+  ⚠️ Before pasting: set {{PHONE_DISPLAY}} and {{PHONE_E164}} to the ONE confirmed number (D1),
+  and set {{HOURS_LINE}} to the confirmed hours model (D2). Keep this identical to schema + GBP.
+-->
+<div class="aagd-nap" style="line-height:1.5;">
+  <p><strong>All Access Garage Doors</strong></p>
+  <p>
+    6260 Marindustry Drive, Unit B1<br>
+    San Diego, CA 92121
+  </p>
+  <p>
+    Phone: <a href="tel:{{PHONE_E164}}">{{PHONE_DISPLAY}}</a>
+  </p>
+  <p>{{HOURS_LINE}}</p>
+  <p>Serving San Diego, Los Angeles, and the Bay Area since 1992. Licensed &amp; insured{{CSLB_LINE}}.</p>
+</div>
+
+<!--
+  Fill-in examples (delete before pasting):
+  {{PHONE_DISPLAY}} = (833) 537-1818      {{PHONE_E164}} = +18335371818
+  {{HOURS_LINE}}    = "Office: Mon–Sun 9am–5pm · 24/7 emergency dispatch available"
+  {{CSLB_LINE}}     = " · CA CSLB #0000000"   (or leave empty: "")
+-->
