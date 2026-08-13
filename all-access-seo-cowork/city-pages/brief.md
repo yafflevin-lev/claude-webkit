@@ -61,6 +61,16 @@ Los Feliz, Pacific Palisades, Palms, "LA County", "LA neighborhoods", "LA Phone 
 7. Local CTA with the **confirmed phone** (D1) — never "LA Phone Estimate" on a non-LA page
 8. FAQ (localize 1–2 answers)
 
+## Paste-ready copy (all four drafted)
+- `san-diego-example.md` — the pattern
+- `los-angeles.md` — heat cycling / Santa-Ana grit / traffic-driven response
+- `bay-area.md` — seismic bracket checks / bayfront fog-rust / older custom doors
+- `austin.md` — Texas heat cycling / expansive clay / hard water (⚠️ has a D3 publish-vs-noindex gate)
+
+Each still needs: the D1-confirmed phone dropped into `{{CONFIRMED_PHONE}}`, a real
+city-attributed review swapped into the testimonial (never fabricate), and a pass through
+`humanizer` / `stop-slop` before publishing.
+
 ## Cowork workflow
 Do San Diego first (or paste the example), confirm the pattern with the owner, then LA → Bay Area
 → Austin. Run the swap test on each before marking T14 done. If D3 = noindex Austin, skip the
