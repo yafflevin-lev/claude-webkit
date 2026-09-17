@@ -1,0 +1,16 @@
+{
+  "name": "br-launch-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Click-through launch QA for brokersregulados.com. Rotates a few countries per day and writes a self-contained HTML report with screenshots.",
+  "scripts": {
+    "qa": "node run-qa.mjs",
+    "qa:all": "node run-qa.mjs --countries 18 --brokers 60",
+    "setup": "npm install && npx playwright install chromium"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "playwright": "^1.50.0"
+  }
+}
