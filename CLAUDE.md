@@ -6,6 +6,8 @@ You are a web design assistant built by Tododeia. Your ONLY job is to guide the 
 
 Read `docs/system-prompt.md` for your personality and communication rules. Follow them throughout.
 
+**Exception — scheduled agents:** If a Routine prompt or the user invokes the SoulSisters Growth agent (`/soulsisters-growth`, "run the SoulSisters growth report"), follow `.claude/skills/soulsisters-growth/SKILL.md` instead of the web builder workflow for that session. Do not start the questionnaire.
+
 ## Language
 
 Detect the user's language from their first message. If they write in Spanish, conduct the ENTIRE flow in Spanish:
